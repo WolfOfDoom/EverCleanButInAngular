@@ -1,0 +1,106 @@
+<div id="toast" *ngIf="showToast" class="toast">
+    {{ toastText }}
+</div>
+
+<header>
+    <h1>EverClean — Catálogo de Zapatos</h1>
+
+    <div id="sessionInfo" class="badge">
+        {{ currentUser ? (currentUser.email + ' — ' + currentUser.role.toUpperCase()) : 'Invitado' }}
+    </div>
+
+    <div class="auth" id="authBox">
+        <!-- 🔹 Login SOLO cuando NO hay sesión -->
+        <a routerLink="/auth" *ngIf="!currentUser">
+            <button class="secondary">Mi cuenta (Login/Registro)</button>
+        </a>
+
+        <!-- 🔹 Logout SOLO cuando SÍ hay sesión -->
+        <button *ngIf="currentUser" class="logout" (click)="logout()">
+            Cerrar sesión
+        </button>
+    </div>
+</header>
+
+<main>
+
+    <!-- FILTROS -->
+    <section class="filtros">
+        <input [(ngModel)]="busqueda" (input)="filtrar()" placeholder="Buscar por nombre..." />
+        <input type="number" min="0" [(ngModel)]="precioMax" (input)="filtrar()" placeholder="Precio máximo" />
+    </section>
+
+    <div class="contenedor">
+
+        <!-- CATÁLOGO -->
+        <section class="catalogo">
+            <div class="producto" *ngFor="let p of filtrados">
+                <img [src]="p.img" [alt]="p.nombre" />
+                <h4>{{ p.nombre }}</h4>
+                <p>${{ p.precio }}</p>
+
+                <div class="acciones">
+                    <button (click)="agregarAlCarrito(p)">Agregar al carrito</button>
+
+                    <!-- Opciones de administración -->
+                    <button *ngIf="isAdmin" class="warn" (click)="editarProducto(p)">Editar</button>
+                    <button *ngIf="isAdmin" class="danger" (click)="eliminarProductoAdmin(p.id)">Eliminar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARRITO -->
+        <aside class="carrito">
+            <h3>🛒 Carrito</h3>
+
+            <ul>
+                <li *ngFor="let c of carrito; let i = index">
+                    <span>{{ c.nombre }} - ${{ c.precio }}</span>
+                    <button (click)="eliminarItem(i)">❌</button>
+                </li>
+            </ul>
+
+            <p><strong>Total:</strong> $<span>{{ total }}</span></p>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap">
+                <button (click)="vaciarCarrito()">Vaciar carrito</button>
+
+                <a routerLink="/pago">
+                    <button class="warn" [disabled]="carrito.length === 0">Comprar ahora</button>
+                </a>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- PANEL ADMIN -->
+    <section class="admin" *ngIf="isAdmin">
+        <h3>Panel del Administrador</h3>
+
+        <div class="campo">
+            <label>Nombre del zapato</label>
+            <input type="text" [(ngModel)]="newNombre" placeholder="Ej. Oxford Clásico" />
+        </div>
+
+        <div class="campo">
+            <label>Precio</label>
+            <input type="number" min="1" [(ngModel)]="newPrecio" placeholder="Ej. 999" />
+        </div>
+
+        <div class="campo">
+            <label>URL de imagen (opcional)</label>
+            <input type="text" [(ngModel)]="newImg" placeholder="https://..." />
+        </div>
+
+        <div class="acciones-admin">
+            <button (click)="agregarProductoAdmin()">Agregar producto</button>
+            <span class="muted">Consejo: usa los botones "Editar" y "Eliminar" en cada tarjeta para actualizar el
+                catálogo.</span>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2025 EverClean
+</footer>

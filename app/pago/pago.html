@@ -1,0 +1,73 @@
+<main class="wrap-pago">
+    <!-- RESUMEN DEL CARRITO -->
+    <section class="panel">
+        <h2>Tu carrito</h2>
+
+        <p *ngIf="!items.length">Tu carrito está vacío.</p>
+
+        <table *ngIf="items.length">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let p of items">
+                    <td>{{ p.nombre }}</td>
+                    <td>${{ p.precio }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="total">
+            <span>Subtotal:</span>
+            <strong>${{ subtotal }}</strong>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE ENVÍO + TICKET -->
+    <section class="panel">
+        <h2>Método de envío</h2>
+
+        <label>
+            <input type="radio" name="env" value="estandar" [checked]="envio === 'estandar'"
+                (change)="cambioEnvio('estandar')" />
+            Estándar ($79)
+        </label>
+
+        <label>
+            <input type="radio" name="env" value="express" (change)="cambioEnvio('express')" />
+            Express ($149)
+        </label>
+
+        <label>
+            <input type="radio" name="env" value="tienda" (change)="cambioEnvio('tienda')" />
+            Recoger en tienda ($0)
+        </label>
+
+        <div class="total">
+            <span>Envío:</span>
+            <strong>${{ costoEnvio }}</strong>
+        </div>
+
+        <div class="total total-final">
+            <span>Total:</span>
+            <strong>${{ total }}</strong>
+        </div>
+
+        <button class="pagar" (click)="pagar()">Pagar ahora</button>
+        <a routerLink="/catalogo">
+            <button class="secondary">Volver al catálogo</button>
+        </a>
+
+        <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+
+        <!-- TICKET ASCII -->
+        <div *ngIf="mostrarTicket">
+            <h3>Ticket ASCII</h3>
+            <pre class="ticket">{{ ticket }}</pre>
+        </div>
+
+    </section>
+</main>

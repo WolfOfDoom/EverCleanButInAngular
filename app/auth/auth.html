@@ -1,0 +1,77 @@
+<div class="wrap">
+    <h1>Accede a tu cuenta</h1>
+
+    <div class="tabs">
+        <button type="button" [class.active]="modo === 'login'" (click)="cambiarModo('login')">
+            Iniciar sesión
+        </button>
+        <button type="button" [class.active]="modo === 'register'" (click)="cambiarModo('register')">
+            Registrarse
+        </button>
+    </div>
+
+    <!-- LOGIN -->
+    <form *ngIf="modo === 'login'" [formGroup]="formLogin" (ngSubmit)="onSubmitLogin()">
+        <div class="field">
+            <label>Correo</label>
+            <input type="email" formControlName="email" />
+            <small class="error" *ngIf="fL['email'].touched && fL['email'].invalid">
+                Ingresa un correo válido.
+            </small>
+        </div>
+
+        <div class="field">
+            <label>Contraseña</label>
+            <input type="password" formControlName="pass" />
+            <small class="error" *ngIf="fL['pass'].touched && fL['pass'].invalid">
+                La contraseña es obligatoria.
+            </small>
+        </div>
+
+        <button type="submit">Iniciar sesión</button>
+
+        <p class="link">
+            ¿Aún no tienes cuenta?
+            <a (click)="cambiarModo('register')">Regístrate aquí</a>
+        </p>
+    </form>
+
+    <!-- REGISTRO -->
+    <form *ngIf="modo === 'register'" [formGroup]="formRegister" (ngSubmit)="onSubmitRegister()">
+        <div class="field">
+            <label>Nombre</label>
+            <input type="text" formControlName="name" />
+        </div>
+
+        <div class="field">
+            <label>Correo</label>
+            <input type="email" formControlName="email" />
+        </div>
+
+        <div class="field">
+            <label>Contraseña</label>
+            <input type="password" formControlName="pass" />
+        </div>
+
+        <div class="field">
+            <label>Rol</label>
+            <select formControlName="role">
+                <option value="usuario">Usuario</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+
+        <button type="submit">Crear cuenta</button>
+
+        <p class="link">
+            ¿Ya tienes cuenta?
+            <a (click)="cambiarModo('login')">Inicia sesión</a>
+        </p>
+    </form>
+
+    <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+
+    <p class="back">
+        <a routerLink="/catalogo">Volver al catálogo</a>
+    </p>
+</div>

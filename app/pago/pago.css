@@ -1,0 +1,94 @@
+.wrap-pago {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+@media (max-width: 800px) {
+    .wrap-pago {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    margin-top: 0;
+    color: #273c75;
+}
+
+h3 {
+    margin-top: 18px;
+    font-size: 1rem;
+    color: #273c75;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+}
+
+td,
+th {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+}
+
+.total-final {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+button.pagar {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #0097e6;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button.secondary {
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    background: #718093;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+.mensaje {
+    margin-top: 12px;
+    color: #44bd32;
+    font-weight: bold;
+}
+
+/* Ticket ASCII */
+.ticket {
+    margin-top: 8px;
+    padding: 10px;
+    background: #111;
+    color: #0f0;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 12px;
+    border-radius: 8px;
+    white-space: pre;
+    overflow-x: auto;
+}

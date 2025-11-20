@@ -1,0 +1,85 @@
+.wrap {
+    max-width: 420px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    padding: 22px;
+    font-family: Segoe UI, system-ui, Arial, sans-serif;
+}
+
+h1 {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+    color: #273c75;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tabs button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #0097e6;
+    color: #fff;
+}
+
+.tabs button.active {
+    background: #273c75;
+}
+
+.field {
+    display: grid;
+    gap: 4px;
+    margin: 10px 0;
+}
+
+input,
+select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button[type='submit'] {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #0097e6;
+    color: #fff;
+    cursor: pointer;
+}
+
+.error {
+    color: #c23616;
+    font-size: 12px;
+}
+
+.mensaje {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #c23616;
+}
+
+.link {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.link a {
+    cursor: pointer;
+    color: #0097e6;
+}
+
+.back {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 13px;
+}
